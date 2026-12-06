@@ -17,13 +17,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);overfl
 #flip{position:absolute;inset:0}
 #track{position:absolute;left:0;right:0;top:0;padding-left:max(3vw,env(safe-area-inset-left,0px));padding-right:max(3vw,env(safe-area-inset-right,0px));transition:transform .28s ease}
 @media (prefers-reduced-motion:reduce){#track{transition:none}}
-.step{font-family:var(--read);font-weight:800;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere;opacity:.22;padding:.18em 0;transition:opacity .2s}
-.step.now{opacity:1}
-.step.next1{opacity:.45}
+.step{font-family:var(--read);font-weight:800;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere;opacity:.78;padding:.18em 0;transition:opacity .2s}
+.step.now{opacity:1;text-shadow:0 0 .35em rgba(255,255,255,.35)} /* 12/6 대표님: 나머지도 밝게, 읽는 줄만 조금 더 밝게 */
+.step.next1{opacity:.9}
 .step b{color:var(--hi)}
-.step.cue{font-family:var(--ui);font-weight:600;color:var(--cue);font-size:.42em;opacity:.35;padding:.5em 0}
+.step.cue{font-family:var(--ui);font-weight:600;color:var(--cue);font-size:.42em;opacity:.75;padding:.5em 0}
 .step.cue.now{opacity:.95}
-.step.q{font-family:var(--ui);font-weight:600;color:#ff9f6b;font-size:.5em;opacity:.4;padding:.6em 0 .2em}
+.step.q{font-family:var(--ui);font-weight:600;color:#ff9f6b;font-size:.5em;opacity:.8;padding:.6em 0 .2em}
 .step.q.now{opacity:1}
 .pa{font-family:var(--ui);font-weight:600;font-size:.5em;color:var(--cue);opacity:.8}
 .step.sec{font-family:var(--ui);font-weight:600;color:var(--dim);font-size:.38em;letter-spacing:.04em;opacity:.6;padding:1.1em 0 .3em;border-bottom:1px solid var(--line)}
