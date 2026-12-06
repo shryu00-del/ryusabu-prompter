@@ -108,7 +108,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     </div>
     <div class="row" style="margin-top:10px">
       <label class="s">글자 크기 <input type="range" id="size" min="2.5" max="10" step="0.1"></label>
-      <label class="s">읽는 줄 높이 (렌즈 바로 아래로) <input type="range" id="pos" min="8" max="60" step="1"></label>
+      <label class="s">읽는 줄 높이 (50 = 화면 가운데) <input type="range" id="pos" min="8" max="80" step="1"></label>
       <label class="s">자동 속도 <input type="range" id="spd" min="1" max="10" step="1"></label>
     </div>
   </div>
@@ -127,12 +127,13 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 (function(){
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem('pr-'+k);return v==null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem('pr-'+k,JSON.stringify(v))}catch(_){}}};
-const st=Object.assign({size:4.2,pos:22,mirror:true,vflip:false,speed:4,keys:{},rot:'auto',voice:false,sr:false,cps:7,sens:5},LS.get('st',{}));
+const st=Object.assign({size:4.2,pos:50,mirror:true,vflip:false,speed:4,keys:{},rot:'auto',voice:false,sr:false,cps:7,sens:5},LS.get('st',{}));
 const ROTS=['auto','off','cw','ccw'],RN={auto:'자동',off:'끔',cw:'오른쪽',ccw:'왼쪽'};
 function rotNow(){const r=st.rot||'auto';if(r==='auto')return innerHeight>innerWidth?'cw':'off';return r}
 function SW(){return rotNow()==='off'?innerWidth:innerHeight}
 function SH(){return rotNow()==='off'?innerHeight:innerWidth}
-if(st.v!==2){st.size=4.2;st.v=2}
+if(st.v!==2&&st.v!==3){st.size=4.2;st.v=2}
+if(st.v===2){st.pos=50;st.v=3} // 12/6 대표님: 읽는 줄을 화면 가운데로
 if(!st.keys)st.keys={};
 const save=()=>LS.set('st',st);
 let builtin=LS.get('cache',[]).map(s=>Object.assign(s,{builtin:true}));
