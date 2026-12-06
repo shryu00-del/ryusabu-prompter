@@ -21,11 +21,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);overfl
 .step.now{opacity:1;text-shadow:0 0 .35em rgba(255,255,255,.35)} /* 12/6 대표님: 나머지도 밝게, 읽는 줄만 조금 더 밝게 */
 .step.next1{opacity:.9}
 .step b{color:var(--hi)}
-.step.cue{font-family:var(--ui);font-weight:600;color:var(--cue);font-size:.42em;opacity:.75;padding:.5em 0}
+.step.cue{font-family:var(--ui);font-weight:600;color:var(--cue);opacity:.8}
 .step.cue.now{opacity:.95}
-.step.q{font-family:var(--ui);font-weight:600;color:#ff9f6b;font-size:.5em;opacity:.8;padding:.6em 0 .2em}
+.step.q{font-family:var(--ui);font-weight:600;color:#ff9f6b;opacity:.85}
 .step.q.now{opacity:1}
-.pa{font-family:var(--ui);font-weight:600;font-size:.5em;color:var(--cue);opacity:.8}
+.pa{color:var(--cue)}
 .step.sec{font-family:var(--ui);font-weight:600;color:var(--dim);font-size:.38em;letter-spacing:.04em;opacity:.6;padding:1.1em 0 .3em;border-bottom:1px solid var(--line)}
 #mark{position:absolute;left:0;width:1.2vw;min-width:8px;background:var(--acc);opacity:.85;border-radius:0 4px 4px 0;transition:top .28s ease,height .28s ease}
 #mic{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));font-size:13px;color:var(--dim);pointer-events:none;display:flex;gap:6px;align-items:center}
@@ -147,7 +147,6 @@ function parse(text){
   for(;i<L.length;i++){
     let l=L[i].trim(); if(!l||/^---+$/.test(l)||/^#\s/.test(l)) continue;
     if(/^##+\s/.test(l)){out.push({t:'sec',h:esc(l.replace(/^#+\s*/,''))});continue}
-    if(/^\*\*[^*]+\*\*$/.test(l)){out.push({t:'sec',h:esc(l.replace(/\*/g,''))});continue}
     if(/^\[질문\]/.test(l)){out.push({t:'q',raw:l.replace(/^\[질문\]\s*/,''),h:'Q. '+esc(l.replace(/^\[질문\]\s*/,''))});continue}
     if(/^\[화면\]|^▶|^\(화면/.test(l)){out.push({t:'cue',h:'▶ '+esc(l.replace(/^\[화면\]\s*|^▶\s*/,''))});continue}
     if(/^\([^)]*\)$/.test(l)){out.push({t:'cue',h:esc(l)});continue}
